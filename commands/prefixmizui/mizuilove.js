@@ -1,9 +1,20 @@
+
 const {
   EmbedBuilder
 } = require("discord.js");
 
 const fs = require("fs");
 const { file } = require("../../storage");
+
+const MARRIAGE_LOVE_FILE = file("marriageLove.json");
+
+function loadMarriageLove() {
+  if (!fs.existsSync(MARRIAGE_LOVE_FILE)) return {};
+
+  return JSON.parse(
+    fs.readFileSync(MARRIAGE_LOVE_FILE, "utf8")
+  );
+}
 
 const MARRIAGES_FILE = file("marriages.json");
 
@@ -25,7 +36,7 @@ module.exports = {
 
   async execute(message) {
 
-  const marriages = loadMarriages();
+  const marriages = loadMarriageLove();
 
   const married =
     marriages[message.author.id];
@@ -42,11 +53,28 @@ module.exports = {
 
     const partnerId = married[0];
 
-    const loveData =
-  loveSystem.getLove(
-    message.author.id,
-    partnerId
-  );
+    const pairId = loveSystem.getPairId(
+  message.author.id,
+  partnerId
+);
+
+const marriageData = loadMarriages();
+const marriedSince = marriageData[pairId]?.marriedSince;
+
+const loveData = loveSystem.getLove(
+  message.author.id,
+  partnerId,
+  marriedSince
+);
+
+console.log("[MIZUILOVE DEBUG]", {
+  userId: message.author.id,
+  partnerId,
+  married,
+  pairId,
+  marriedSince,
+  loveData
+});
 
     const days =
       Math.floor(

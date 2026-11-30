@@ -1,10 +1,7 @@
 const fs = require("fs");
-const path = require("path");
+const { file } = require("./storage");
 
-const FILE = path.join(
-  __dirname,
-  "marriagesLove.json"
-);
+const FILE = file("marriages.json");
 
 function loadLove() {
 
@@ -43,23 +40,24 @@ function getPairId(userA, userB) {
     .join("_");
 }
 
-function createPair() {
+function createPair(marriedSince) {
+  const now = Date.now();
 
   return {
     love: 100,
 
-    marriedSince: Date.now(),
+    marriedSince: marriedSince || now,
 
     handshake: 0,
     patpat: 0,
     hug: 0,
     kiss: 0,
 
-    lastInteraction: Date.now()
+    lastInteraction: now
   };
 }
 
-function getLove(userA, userB) {
+function getLove(userA, userB, marriedSince) {
 
   const data = loadLove();
 
@@ -68,7 +66,7 @@ function getLove(userA, userB) {
 
   if (!data[pair]) {
 
-    data[pair] = createPair();
+    data[pair] = createPair(marriedSince);
 
     saveLove(data);
   }
@@ -268,16 +266,13 @@ function addKiss(userA, userB) {
 }
 
 module.exports = {
-
   loadLove,
   saveLove,
-
+  getPairId,
   getLove,
-
   setLove,
   addLove,
   removeLove,
-
   addHandshake,
   addPatPat,
   addHug,

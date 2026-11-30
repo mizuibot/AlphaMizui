@@ -85,13 +85,5 @@ module.exports = {
         }
       ]
     });
-
-    // =========================
-    // CONFIRMA NO CANAL ATUAL
-    // =========================
-
-    await message.reply(
-      `✅ Quote enviado para ${quoteChannel}.`
-    );
   }
 };

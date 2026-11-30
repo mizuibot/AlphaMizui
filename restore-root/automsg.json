@@ -1,0 +1,14 @@
+{
+    "1565896552134742117": {
+        "enabled": false,
+        "message": "12",
+        "channelId": "1574574412060037200",
+        "cooldown": 0
+    },
+    "1572149344419979295": {
+        "enabled": true,
+        "message": "Marque os seguintes cargos: <@&1572149344482758663> <@&1572149344482758660> <@&1572149344482758662> para solicitar uma parceria. Seja paciente!",
+        "channelId": "1572149345946435772",
+        "cooldown": 600
+    }
+}
