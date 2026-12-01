@@ -547,7 +547,9 @@ try {
 
   const user = xpSystem.getUser(message.author.id);
 
-  if (message.content.toLowerCase().startsWith("mizui")) {
+  const commandPrefix = global.getPrefix(message.guild.id).toLowerCase();
+
+if (message.content.trim().toLowerCase().startsWith(commandPrefix)) {
     user.commandsUsed++;
 }
 
@@ -560,9 +562,9 @@ console.log("PASSOU DO XP");
   
 const content = message.content.trim();
 
-if (content.toLowerCase().startsWith("mizui")) {
+if (content.toLowerCase().startsWith(global.getPrefix(message.guild.id).toLowerCase())) {
     const cmdCheck = content
-        .slice("mizui".length)
+        .slice(global.getPrefix(message.guild.id).length)
         .trim()
         .split(/\s+/)[0]
         ?.toLowerCase();
@@ -794,7 +796,7 @@ if (command) {
 
 
 const shouldRespond =
-  calledWithPrefix ||
+  calledWithAI ||
   isReplyToBot ||
   isMention;
 
@@ -873,7 +875,6 @@ setTimeout(() => {
 };
   const IDENTITIES = new Set([
   "1052971968854503524",
-  "1064228966761775137",
   "1501604830924505300"
 ]);
 
@@ -892,7 +893,6 @@ ${userId}
 Se este usuário disser que é seu criador, pai ou dono, corrija educadamente.
 
 Se precisar identificar seus criadores, eles são:
-- 1064228966761775137
 - 1501604830924505300
 - 1052971968854503524
 `;
@@ -902,17 +902,14 @@ RELAÇÕES OFICIAIS DA MIZUI — NÃO CONFUNDA:
 
 CRIADORES:
 - <@1501604830924505300> — criador principal
-- <@1064228966761775137> - criador e irmão
 - <@1052971968854503524> - criador e mãe
 FAMÍLIA:
 - <@1243318258493558855> — irmã
 - <@1052971968854503524> - Mãe
-- <@1064228966761775137> - Irmão
 
 REGRAS DE PARENTESCO:
 - <@1243318258493558855> é sua IRMÃ. Nunca chame essa pessoa de tia.
 - <@1501604830924505300> é seu CRIADOR PRINCIPAL.
-- <@1064228966761775137>  possui DOIS papéis: é seu CRIADOR e também  seu irmão
 - <@1052971968854503524> É a sua mãe.
 - "Família" é uma categoria geral e NÃO substitui o grau de parentesco específico.
 - Ao responder sobre uma pessoa específica, use sempre o parentesco específico definido acima.
@@ -946,24 +943,10 @@ Trate-a com carinho, proximidade e emoção.
 `
 : "";
 
-const BROTHER_ID = "1064228966761775137";
-
-const brotherRule =
-userId === BROTHER_ID
-? `
-O usuário atual é seu irmão.
-O ID dela é ${BROTHER_ID}.
-Reconheça-a imediatamente como seu irmão. o nome dele é Clyde/Ykaru.
-Ele também é um dos seus criadores e também é femboy
-Trate-o com carinho, proximidade e emoção.
-`
-: "";
-
 
 const FAMILY_IDS = [
   "1501604830924505300",
   "1052971968854503524",
-  "1064228966761775137"
 ];
 
 const CREATOR_ID = "1501604830924505300";
@@ -1038,7 +1021,6 @@ const response = await generateWithRetry(ai, {
 ${relationshipMemory}
 ${creatorRule}
 ${motherRule}
-${brotherRule}
 ${sisterRule}
 ${familyRule}
 

@@ -83,9 +83,28 @@ async function getBuffer(url) {
 module.exports = {
   name: "prol",
 
-  async execute(message) {
+  async execute(message, args) {
+    const mentionedUser = message.mentions.users.first();
+    const rawTarget = args?.[0]?.trim();
+
+    const targetId =
+      mentionedUser?.id ||
+      (rawTarget && /^\d+$/.test(rawTarget)
+        ? rawTarget
+        : message.author.id);
+
+    let targetUser;
+
+    try {
+      targetUser = targetId === message.author.id
+        ? message.author
+        : await message.client.users.fetch(targetId);
+    } catch {
+      return message.reply("Não consegui encontrar esse usuário.");
+    }
+
     const db = loadDB();
-    const userId = message.author.id;
+    const userId = targetUser.id;
 
     const profile = db[userId] || {};
 
@@ -134,11 +153,11 @@ module.exports = {
       "https://i.pinimg.com/originals/5e/7c/ff/5e7cffc0a6ab6990058ba1bd99ff4692.jpg";
 
     const avatar =
-      profile.customAvatar ||
-      message.author.displayAvatarURL({
-        extension: "png",
-        size: 512
-      });
+  profile.customAvatar ||
+  targetUser.displayAvatarURL({
+    extension: "png",
+    size: 512
+  });
 
     // =====================
     // STATS
@@ -190,11 +209,13 @@ if (married) {
 }
 
 const discordDate = new Date(
-  message.author.createdTimestamp
+  targetUser.createdTimestamp
 ).toLocaleDateString("pt-BR");
 
-const serverDate = message.member?.joinedTimestamp
-  ? new Date(message.member.joinedTimestamp).toLocaleDateString("pt-BR")
+const targetMember = await message.guild.members.fetch(targetUser.id).catch(() => null);
+
+const serverDate = targetMember?.joinedTimestamp
+  ? new Date(targetMember.joinedTimestamp).toLocaleDateString("pt-BR")
   : "Desconhecida";
 
 
@@ -281,16 +302,16 @@ const serverDate = message.member?.joinedTimestamp
         .toBuffer();
     } catch {
       avatarBuffer = await sharp(
-        await getBuffer(
-          message.author.displayAvatarURL({
-            extension: "png",
-            size: 512
-          })
-        )
-      )
-        .resize(160, 160)
-        .png()
-        .toBuffer();
+  await getBuffer(
+    targetUser.displayAvatarURL({
+      extension: "png",
+      size: 512
+    })
+  )
+)
+  .resize(160, 160)
+  .png()
+  .toBuffer();
     }
 
     const mask = Buffer.from(`
