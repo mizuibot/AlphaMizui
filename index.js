@@ -757,6 +757,7 @@ const lowerPrefix = prefix.toLowerCase();
 
 const isMention = message.mentions.has(client.user.id);
 const calledWithPrefix = raw.startsWith(lowerPrefix);
+const calledWithAI = raw.startsWith("mizui");
 
 let cmd = null;
 let args = [];
